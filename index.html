@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My wardrobe</title>
+<meta name="theme-color" content="#FFF5F7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wardrobe">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" crossorigin media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <p id="install" hidden>Before adding clothes, tap Share, then Add to Home Screen, and open the app from there. Clothes saved in Safari won’t move across.</p>
+  <section id="view-pick" aria-labelledby="h-pick">
+    <header><h1 id="h-pick" tabindex="-1">My wardrobe</h1><button class="small" id="add-here">Add clothes</button></header>
+    <div class="chips" id="pick-cats" role="group" aria-label="Filter by category"></div>
+    <div class="slot" id="slot-top"></div>
+    <div class="slot" id="slot-bottom"></div>
+    <button class="primary" id="wear">Wear this</button>
+  </section>
+
+  <section id="view-catalog" aria-labelledby="h-catalog" hidden>
+    <header><h1 id="h-catalog" tabindex="-1">Catalog</h1><button class="small" id="add-item">Add clothes</button></header>
+    <label class="field"><span>Search clothes</span><input id="search" type="search" autocomplete="off"></label>
+    <div class="chips" id="cat-chips" role="group" aria-label="Categories"></div>
+    <div class="bar"><p id="count" aria-live="polite"></p><span><button class="link" id="edit-cat" hidden>Edit category</button><button class="link" id="new-cat">New category</button></span></div>
+    <div id="grid"></div>
+    <button class="link" id="clear-demo" hidden>Remove all demo clothes</button>
+  </section>
+
+  <section id="view-worn" aria-labelledby="h-worn" hidden>
+    <header><h1 id="h-worn" tabindex="-1">Worn</h1></header>
+    <ul id="worn-list"></ul>
+    <div class="backup">
+      <h2>Backup</h2>
+      <p>Everything is saved on this device only. Keep a backup file in case the app is deleted.</p>
+      <div class="row"><button class="small" id="export">Save backup</button><button class="small" id="import">Restore backup</button></div>
+      <input type="file" id="import-file" accept=".json,application/json" hidden>
+    </div>
+  </section>
+</main>
+
+<nav aria-label="Main">
+  <button data-view="pick">Outfit</button>
+  <button data-view="catalog">Catalog</button>
+  <button data-view="worn">Worn</button>
+</nav>
+
+<dialog id="item-dialog" aria-labelledby="item-title">
+  <form id="item-form" novalidate>
+    <h2 id="item-title">Add clothes</h2>
+    <div class="shot">
+      <img id="shot-img" alt="Your photo" hidden>
+      <div class="row"><button type="button" class="small" id="shot-pick">Add photo</button><button type="button" class="link" id="shot-remove" hidden>Remove photo</button></div>
+      <input type="file" id="shot-file" accept="image/*" aria-label="Photo" hidden>
+      <p class="hint">Put one item in the middle, with space around it.</p>
+      <p id="shot-note" role="status"></p>
+      <div id="shot-tools" hidden>
+        <label class="tick"><input type="checkbox" id="shot-cut" checked><span>Remove background</span></label>
+        <label class="field" id="shot-strength-wrap"><span>How much to remove</span><input type="range" id="shot-strength" min="20" max="100" value="40"></label>
+      </div>
+    </div>
+    <label class="field"><span>Top or bottom</span><select id="item-slot"><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+    <div class="row">
+      <label class="field"><span>Type</span><select id="item-type"></select></label>
+      <label class="field"><span>Colour</span><select id="item-colour"></select></label>
+    </div>
+    <label class="field"><span>Name (optional)</span><input id="item-name" maxlength="40" autocomplete="off"></label>
+    <fieldset id="item-cats-wrap"><legend>Categories</legend><div class="checks" id="item-cats"></div></fieldset>
+    <p class="error" id="item-error" role="alert"></p>
+    <button class="primary" id="item-save">Save clothes</button>
+    <button class="small wide" id="item-another">Save and add another</button>
+    <div class="row"><button type="button" class="link" data-close>Cancel</button><button type="button" class="link" id="item-delete">Delete clothes</button></div>
+  </form>
+</dialog>
+
+<dialog id="cat-dialog" aria-labelledby="cat-title">
+  <form id="cat-form" novalidate>
+    <h2 id="cat-title">New category</h2>
+    <label class="field"><span>Name</span><input id="cat-name" maxlength="24" autocomplete="off"></label>
+    <p class="error" id="cat-error" role="alert"></p>
+    <fieldset><legend>Clothes in this category</legend><div class="checks" id="cat-items"></div></fieldset>
+    <button class="primary">Save category</button>
+    <div class="row"><button type="button" class="link" data-close>Cancel</button><button type="button" class="link" id="cat-delete">Delete category</button></div>
+  </form>
+</dialog>
+
+<p id="status" class="sr" role="status"></p>
+<div id="toast"><span id="toast-text"></span><button id="toast-undo" hidden>Undo</button></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
